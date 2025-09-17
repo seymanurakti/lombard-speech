@@ -23,15 +23,115 @@
     </div>
   </div>
 
-  <h2 class="mb-3">Audio Samples</h2>
-  <div class="mb-3">
-    <p>Sample 1:</p>
-    <audio controls src="sample1.wav" class="w-100"></audio>
-  </div>
-  <div class="mb-3">
-    <p>Sample 2:</p>
-    <audio controls src="sample2.wav" class="w-100"></audio>
+<h2 class="mb-3">Audio Samples (GT vs TTS)</h2>
+
+<div class="row">
+  <!-- GT Column -->
+  <div class="col-md-6">
+    <h4>Ground Truth (GT)</h4>
+
+    <!-- sp42_sen21 -->
+    <p>sp42_sen21 - Clean</p>
+    <audio controls src="gt/clean/sp42_s2_sen21_normal.wav" class="w-100 mb-2"></audio>
+    <p>sp42_sen21 - Loud</p>
+    <audio controls src="gt/loud_snr_10/sp42_s2_sen21_loud.wav" class="w-100 mb-2"></audio>
+    <p>sp42_sen21 - Very Loud</p>
+    <audio controls src="gt/veryloud_snr_5/sp42_s2_sen21_veryloud.wav" class="w-100 mb-2"></audio>
+
+    <!-- sp42_sen22 -->
+    <p>sp42_sen22 - Clean</p>
+    <audio controls src="gt/clean/sp42_s2_sen22_normal.wav" class="w-100 mb-2"></audio>
+    <p>sp42_sen22 - Loud</p>
+    <audio controls src="gt/loud_snr_10/sp42_s2_sen22_loud.wav" class="w-100 mb-2"></audio>
+    <p>sp42_sen22 - Very Loud</p>
+    <audio controls src="gt/veryloud_snr_5/sp42_s2_sen22_veryloud.wav" class="w-100 mb-2"></audio>
+
+    <!-- sp42_sen24 -->
+    <p>sp42_sen24 - Clean</p>
+    <audio controls src="gt/clean/sp42_s2_sen24_normal.wav" class="w-100 mb-2"></audio>
+    <p>sp42_sen24 - Loud</p>
+    <audio controls src="gt/loud_snr_10/sp42_s2_sen24_loud.wav" class="w-100 mb-2"></audio>
+    <p>sp42_sen24 - Very Loud</p>
+    <audio controls src="gt/veryloud_snr_5/sp42_s2_sen24_veryloud.wav" class="w-100 mb-2"></audio>
+
+    <!-- sp43_sen15 -->
+    <p>sp43_sen15 - Clean</p>
+    <audio controls src="gt/clean/sp43_s2_sen15_normal.wav" class="w-100 mb-2"></audio>
+    <p>sp43_sen15 - Loud</p>
+    <audio controls src="gt/loud_snr_10/sp43_s1_sen15_loud.wav" class="w-100 mb-2"></audio>
+    <p>sp43_sen15 - Very Loud</p>
+    <audio controls src="gt/veryloud_snr_5/sp43_s1_sen15_veryloud.wav" class="w-100 mb-2"></audio>
+
+    <!-- sp43_sen25 -->
+    <p>sp43_sen25 - Clean</p>
+    <audio controls src="gt/clean/sp43_s2_sen25_normal.wav" class="w-100 mb-2"></audio>
+    <p>sp43_sen25 - Loud</p>
+    <audio controls src="gt/loud_snr_10/sp43_s1_sen25_loud.wav" class="w-100 mb-2"></audio>
+    <p>sp43_sen25 - Very Loud</p>
+    <audio controls src="gt/veryloud_snr_5/sp43_s1_sen25_veryloud.wav" class="w-100 mb-2"></audio>
+
+    <!-- sp43_sen8 -->
+    <p>sp43_sen8 - Clean</p>
+    <audio controls src="gt/clean/sp43_s2_sen8_normal.wav" class="w-100 mb-2"></audio>
+    <p>sp43_sen8 - Loud</p>
+    <audio controls src="gt/loud_snr_10/sp43_s1_sen8_loud.wav" class="w-100 mb-2"></audio>
+    <p>sp43_sen8 - Very Loud</p>
+    <audio controls src="gt/veryloud_snr_5/sp43_s1_sen8_veryloud.wav" class="w-100 mb-2"></audio>
   </div>
 
+  <!-- TTS Column -->
+  <div class="col-md-6">
+    <h4>Text-to-Speech (TTS)</h4>
+
+    <!-- sp42_sen21 -->
+    <p>sp42_sen21 - Clean</p>
+    <audio controls src="tts/clean/sp42_s1_sen21_normal.wav" class="w-100 mb-2"></audio>
+    <p>sp42_sen21 - Loud</p>
+    <audio controls src="tts/loud_snr_10/sp42_s2_sen21_normal.wav" class="w-100 mb-2"></audio>
+    <p>sp42_sen21 - Very Loud</p>
+    <audio controls src="tts/veryloud_snr_5/sp42_s1_sen21_normal.wav" class="w-100 mb-2"></audio>
+
+    <!-- sp42_sen22 -->
+    <p>sp42_sen22 - Clean</p>
+    <audio controls src="tts/clean/sp42_s1_sen22_normal.wav" class="w-100 mb-2"></audio>
+    <p>sp42_sen22 - Loud</p>
+    <audio controls src="tts/loud_snr_10/sp42_s2_sen22_normal.wav" class="w-100 mb-2"></audio>
+    <p>sp42_sen22 - Very Loud</p>
+    <audio controls src="tts/veryloud_snr_5/sp42_s2_sen22_normal.wav" class="w-100 mb-2"></audio>
+
+    <!-- sp42_sen24 -->
+    <p>sp42_sen24 - Clean</p>
+    <audio controls src="tts/clean/sp42_s1_sen24_normal.wav" class="w-100 mb-2"></audio>
+    <p>sp42_sen24 - Loud</p>
+    <audio controls src="tts/loud_snr_10/sp42_s2_sen24_normal.wav" class="w-100 mb-2"></audio>
+    <p>sp42_sen24 - Very Loud</p>
+    <audio controls src="tts/veryloud_snr_5/sp42_s2_sen24_normal.wav" class="w-100 mb-2"></audio>
+
+    <!-- sp43_sen15 -->
+    <p>sp43_sen15 - Clean</p>
+    <audio controls src="tts/clean/sp43_s2_sen15_normal.wav" class="w-100 mb-2"></audio>
+    <p>sp43_sen15 - Loud</p>
+    <audio controls src="tts/loud_snr_10/sp43_s2_sen15_normal.wav" class="w-100 mb-2"></audio>
+    <p>sp43_sen15 - Very Loud</p>
+    <audio controls src="tts/veryloud_snr_5/sp43_s2_sen15_normal.wav" class="w-100 mb-2"></audio>
+
+    <!-- sp43_sen25 -->
+    <p>sp43_sen25 - Clean</p>
+    <audio controls src="tts/clean/sp43_s1_sen25_normal.wav" class="w-100 mb-2"></audio>
+    <p>sp43_sen25 - Loud</p>
+    <audio controls src="tts/loud_snr_10/sp43_s2_sen25_normal.wav" class="w-100 mb-2"></audio>
+    <p>sp43_sen25 - Very Loud</p>
+    <audio controls src="tts/veryloud_snr_5/sp43_s2_sen25_normal.wav" class="w-100 mb-2"></audio>
+
+    <!-- sp43_sen8 -->
+    <p>sp43_sen8 - Clean</p>
+    <audio controls src="tts/clean/sp43_s1_sen8_normal.wav" class="w-100 mb-2"></audio>
+    <p>sp43_sen8 - Loud</p>
+    <audio controls src="tts/loud_snr_10/sp43_s2_sen8_normal.wav" class="w-100 mb-2"></audio>
+    <p>sp43_sen8 - Very Loud</p>
+    <audio controls src="tts/veryloud_snr_5/sp43_s1_sen8_normal.wav" class="w-100 mb-2"></audio>
+
+  </div>
+</div>
 </body>
 </html>
