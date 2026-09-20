@@ -3,135 +3,473 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LOMBARD SPEECH SYNTHESIS FOR ANY VOICE WITH CONTROLLABLE STYLE EMBEDDINGS</title>
-  <!-- Bootstrap CSS -->
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-  >
+  <title>Zero-Shot Lombard Speech Synthesis with Controllable Style Embeddings</title>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --bs-body-font-family: 'Inter', sans-serif;
+      --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+    }
+
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: white;
+      border-radius: 1rem;
+      padding: 3.5rem 2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(0,0,0,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .badge-clean { background-color: #e2e8f0; color: #475569; }
+    .badge-loud { background-color: #fed7aa; color: #c2410c; }
+    .badge-veryloud { background-color: #fecaca; color: #b91c1c; }
+
+    .card-comparison {
+      border: none;
+      border-radius: 1rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      background: #ffffff;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-comparison:hover {
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.08);
+    }
+
+    .audio-wrapper {
+      background: #f8fafc;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      border: 1px solid #e2e8f0;
+    }
+
+    audio {
+      width: 100%;
+      height: 38px;
+    }
+
+    footer {
+      margin-top: auto;
+      background-color: #0f172a;
+      color: #94a3b8;
+    }
+  </style>
 </head>
-<body class="container my-5">
+<body class="py-4">
 
-  <h1 class="text-center mb-4">LOMBARD SPEECH SYNTHESIS FOR ANY VOICE WITH CONTROLLABLE STYLE EMBEDDINGS</h1>
+  <div class="container">
+    
+    <!-- Hero / Header Section -->
+    <header class="hero-section text-center">
+      <div class="row align-items-center justify-content-center">
+        <div class="col-lg-10">
+          <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-white bg-opacity-10 text-info mb-3 text-sm font-medium">
+            <i class="fa-solid fa-microphone-lines"></i> Research Demo Page
+          </div>
+          <h1 class="display-5 fw-bold mb-3 tracking-tight">Zero-Shot Lombard Speech Synthesis<br><span style="color: #93c5fd;">with Controllable Style Embeddings</span></h1>
+          
+          <!-- Authors List with Academic Superscripts -->
+          <div class="authors-list my-3 fs-5">
+            <span class="author mx-2 fw-semibold text-white">Seymanur Akti<sup>1</sup></span>
+            <span class="text-slate-400">&bull;</span>
+            <span class="author mx-2 fw-semibold text-white">Alexander Waibel<sup>1, 2</sup></span>
+          </div>
 
-  <div class="card mb-5">
-    <div class="card-body">
-      <h2 class="card-title">Abstract</h2>
-      <p class="card-text">
-        The Lombard effect plays a key role in natural communication, particularly in noisy environments or when addressing hearing-impaired listeners. We present a controllable text-to-speech (TTS) system capable of synthesizing Lombard speech for any speaker without requiring explicit Lombard data during training. Our approach leverages style embeddings learned from a large, prosodically diverse dataset and analyzes their correlation with Lombard attributes using principal component analysis (PCA). By shifting the relevant PCA components, we manipulate the style embeddings and incorporate them into our TTS model to generate speech at desired Lombard levels. Evaluations demonstrate that our method preserves naturalness and speaker identity, enhances intelligibility under noise, and provides fine-grained control over prosody, offering a robust solution for controllable Lombard TTS for any speaker.
-      </p>
+          <!-- Affiliations -->
+          <div class="affiliations mb-4 text-slate-300 small">
+            <span class="d-block mb-1"><sup>1</sup> Karlsruhe Institute of Technology (KIT)</span>
+            <span class="d-block"><sup>2</sup> Carnegie Mellon University (CMU)</span>
+          </div>
+
+          <p class="lead text-slate-300 mx-auto mb-4" style="color: #cbd5e1; font-size: 1.05rem; max-width: 42rem;">
+            Synthesizing Lombard-like speech via latent space manipulation without requiring Lombard-specific training data.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Abstract Section -->
+    <section class="mb-5">
+      <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+        <div class="card-body">
+          <h3 class="card-title fw-bold text-dark mb-3 d-flex align-items-center gap-2">
+            <i class="fa-solid fa-book-open" style="color: #4f46e5;"></i> Abstract
+          </h3>
+          <p class="card-text text-secondary lh-lg mb-0">
+            The Lombard effect plays a key role in natural communication, particularly in noisy environments or when addressing hearing-impaired listeners. We present a controllable TTS (TTS) system capable of synthesizing Lombard-like speech in a zero-shot manner without requiring Lombard-specific training data. Our approach extends TTS architectures with a learned style embedding representation and analyzes the resulting latent space using principal component analysis (PCA) to identify directions associated with Lombard-related attributes. By manipulating these directions, we obtain interpretable control over vocal effort and articulation and generate speech at different Lombardness levels. Experimental results show that the proposed method preserves speaker identity and naturalness, improves intelligibility under noisy conditions, and generalizes to previously unseen speakers. These findings demonstrate that style-embedding manipulation provides an effective and scalable framework for controllable zero-shot Lombard speech synthesis.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Header -->
+    <div class="mb-4">
+      <h2 class="fw-bold mb-1">Audio Samples (GT vs TTS)</h2>
+      <p class="text-secondary mb-0">Side-by-side audio comparison across clean, loud, and very Loud conditions.</p>
     </div>
+
+    <!-- Audio Comparison Grid -->
+    <div class="row">
+
+      <!-- Sample #1 -->
+      <div class="col-lg-12">
+        <div class="card card-comparison p-3 p-md-4">
+          <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
+            <h5 class="fw-bold mb-0" style="color: #4f46e5;">
+              <i class="fa-solid fa-waveform-lines me-2"></i> Sample #1
+            </h5>
+          </div>
+
+          <div class="row g-4">
+            <!-- Clean -->
+            <div class="col-md-4">
+              <div class="audio-wrapper h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold text-sm">Clean</span>
+                  <span class="badge badge-clean rounded-pill text-xs px-2 py-1">Clean</span>
+                </div>
+                <div class="mb-2 text-xs text-muted fw-medium">Ground Truth</div>
+                <audio controls src="gt/clean/sp42_s2_sen21_normal.wav" preload="none"></audio>
+                <div class="mt-3 mb-2 text-xs text-muted fw-medium">TTS</div>
+                <audio controls src="tts/clean/sp42_s1_sen21_normal.wav" preload="none"></audio>
+              </div>
+            </div>
+
+            <!-- Loud -->
+            <div class="col-md-4">
+              <div class="audio-wrapper h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold text-sm">Loud</span>
+                  <span class="badge badge-loud rounded-pill text-xs px-2 py-1">SNR 10</span>
+                </div>
+                <div class="mb-2 text-xs text-muted fw-medium">Ground Truth</div>
+                <audio controls src="gt/loud_snr_10/sp42_s2_sen21_loud.wav" preload="none"></audio>
+                <div class="mt-3 mb-2 text-xs text-muted fw-medium">TTS</div>
+                <audio controls src="tts/loud_snr_10/sp42_s2_sen21_normal.wav" preload="none"></audio>
+              </div>
+            </div>
+
+            <!-- Very Loud -->
+            <div class="col-md-4">
+              <div class="audio-wrapper h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold text-sm">Very Loud</span>
+                  <span class="badge badge-veryloud rounded-pill text-xs px-2 py-1">SNR 5</span>
+                </div>
+                <div class="mb-2 text-xs text-muted fw-medium">Ground Truth</div>
+                <audio controls src="gt/veryloud_snr_5/sp42_s2_sen21_veryloud.wav" preload="none"></audio>
+                <div class="mt-3 mb-2 text-xs text-muted fw-medium">TTS</div>
+                <audio controls src="tts/veryloud_snr_5/sp42_s1_sen21_normal.wav" preload="none"></audio>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sample #2 -->
+      <div class="col-lg-12">
+        <div class="card card-comparison p-3 p-md-4">
+          <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
+            <h5 class="fw-bold mb-0" style="color: #4f46e5;">
+              <i class="fa-solid fa-waveform-lines me-2"></i> Sample #2
+            </h5>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="audio-wrapper h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold text-sm">Clean</span>
+                  <span class="badge badge-clean rounded-pill text-xs px-2 py-1">Clean</span>
+                </div>
+                <div class="mb-2 text-xs text-muted fw-medium">Ground Truth</div>
+                <audio controls src="gt/clean/sp42_s2_sen22_normal.wav" preload="none"></audio>
+                <div class="mt-3 mb-2 text-xs text-muted fw-medium">TTS</div>
+                <audio controls src="tts/clean/sp42_s1_sen22_normal.wav" preload="none"></audio>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="audio-wrapper h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold text-sm">Loud</span>
+                  <span class="badge badge-loud rounded-pill text-xs px-2 py-1">SNR 10</span>
+                </div>
+                <div class="mb-2 text-xs text-muted fw-medium">Ground Truth</div>
+                <audio controls src="gt/loud_snr_10/sp42_s2_sen22_loud.wav" preload="none"></audio>
+                <div class="mt-3 mb-2 text-xs text-muted fw-medium">TTS</div>
+                <audio controls src="tts/loud_snr_10/sp42_s2_sen22_normal.wav" preload="none"></audio>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="audio-wrapper h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold text-sm">Very Loud</span>
+                  <span class="badge badge-veryloud rounded-pill text-xs px-2 py-1">SNR 5</span>
+                </div>
+                <div class="mb-2 text-xs text-muted fw-medium">Ground Truth</div>
+                <audio controls src="gt/veryloud_snr_5/sp42_s2_sen22_veryloud.wav" preload="none"></audio>
+                <div class="mt-3 mb-2 text-xs text-muted fw-medium">TTS</div>
+                <audio controls src="tts/veryloud_snr_5/sp42_s2_sen22_normal.wav" preload="none"></audio>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sample #3 -->
+      <div class="col-lg-12">
+        <div class="card card-comparison p-3 p-md-4">
+          <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
+            <h5 class="fw-bold mb-0" style="color: #4f46e5;">
+              <i class="fa-solid fa-waveform-lines me-2"></i> Sample #3
+            </h5>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="audio-wrapper h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold text-sm">Clean</span>
+                  <span class="badge badge-clean rounded-pill text-xs px-2 py-1">Clean</span>
+                </div>
+                <div class="mb-2 text-xs text-muted fw-medium">Ground Truth</div>
+                <audio controls src="gt/clean/sp42_s2_sen24_normal.wav" preload="none"></audio>
+                <div class="mt-3 mb-2 text-xs text-muted fw-medium">TTS</div>
+                <audio controls src="tts/clean/sp42_s1_sen24_normal.wav" preload="none"></audio>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="audio-wrapper h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold text-sm">Loud</span>
+                  <span class="badge badge-loud rounded-pill text-xs px-2 py-1">SNR 10</span>
+                </div>
+                <div class="mb-2 text-xs text-muted fw-medium">Ground Truth</div>
+                <audio controls src="gt/loud_snr_10/sp42_s2_sen24_loud.wav" preload="none"></audio>
+                <div class="mt-3 mb-2 text-xs text-muted fw-medium">TTS</div>
+                <audio controls src="tts/loud_snr_10/sp42_s2_sen24_normal.wav" preload="none"></audio>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="audio-wrapper h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold text-sm">Very Loud</span>
+                  <span class="badge badge-veryloud rounded-pill text-xs px-2 py-1">SNR 5</span>
+                </div>
+                <div class="mb-2 text-xs text-muted fw-medium">Ground Truth</div>
+                <audio controls src="gt/veryloud_snr_5/sp42_s2_sen24_veryloud.wav" preload="none"></audio>
+                <div class="mt-3 mb-2 text-xs text-muted fw-medium">TTS</div>
+                <audio controls src="tts/veryloud_snr_5/sp42_s2_sen24_normal.wav" preload="none"></audio>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sample #4 -->
+      <div class="col-lg-12">
+        <div class="card card-comparison p-3 p-md-4">
+          <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
+            <h5 class="fw-bold mb-0" style="color: #4f46e5;">
+              <i class="fa-solid fa-waveform-lines me-2"></i> Sample #4
+            </h5>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="audio-wrapper h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold text-sm">Clean</span>
+                  <span class="badge badge-clean rounded-pill text-xs px-2 py-1">Clean</span>
+                </div>
+                <div class="mb-2 text-xs text-muted fw-medium">Ground Truth</div>
+                <audio controls src="gt/clean/sp43_s2_sen15_normal.wav" preload="none"></audio>
+                <div class="mt-3 mb-2 text-xs text-muted fw-medium">TTS</div>
+                <audio controls src="tts/clean/sp43_s2_sen15_normal.wav" preload="none"></audio>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="audio-wrapper h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold text-sm">Loud</span>
+                  <span class="badge badge-loud rounded-pill text-xs px-2 py-1">SNR 10</span>
+                </div>
+                <div class="mb-2 text-xs text-muted fw-medium">Ground Truth</div>
+                <audio controls src="gt/loud_snr_10/sp43_s1_sen15_loud.wav" preload="none"></audio>
+                <div class="mt-3 mb-2 text-xs text-muted fw-medium">TTS</div>
+                <audio controls src="tts/loud_snr_10/sp43_s2_sen15_normal.wav" preload="none"></audio>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="audio-wrapper h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold text-sm">Very Loud</span>
+                  <span class="badge badge-veryloud rounded-pill text-xs px-2 py-1">SNR 5</span>
+                </div>
+                <div class="mb-2 text-xs text-muted fw-medium">Ground Truth</div>
+                <audio controls src="gt/veryloud_snr_5/sp43_s1_sen15_veryloud.wav" preload="none"></audio>
+                <div class="mt-3 mb-2 text-xs text-muted fw-medium">TTS</div>
+                <audio controls src="tts/veryloud_snr_5/sp43_s2_sen15_normal.wav" preload="none"></audio>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sample #5 -->
+      <div class="col-lg-12">
+        <div class="card card-comparison p-3 p-md-4">
+          <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
+            <h5 class="fw-bold mb-0" style="color: #4f46e5;">
+              <i class="fa-solid fa-waveform-lines me-2"></i> Sample #5
+            </h5>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="audio-wrapper h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold text-sm">Clean</span>
+                  <span class="badge badge-clean rounded-pill text-xs px-2 py-1">Clean</span>
+                </div>
+                <div class="mb-2 text-xs text-muted fw-medium">Ground Truth</div>
+                <audio controls src="gt/clean/sp43_s2_sen25_normal.wav" preload="none"></audio>
+                <div class="mt-3 mb-2 text-xs text-muted fw-medium">TTS</div>
+                <audio controls src="tts/clean/sp43_s1_sen25_normal.wav" preload="none"></audio>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="audio-wrapper h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold text-sm">Loud</span>
+                  <span class="badge badge-loud rounded-pill text-xs px-2 py-1">SNR 10</span>
+                </div>
+                <div class="mb-2 text-xs text-muted fw-medium">Ground Truth</div>
+                <audio controls src="gt/loud_snr_10/sp43_s1_sen25_loud.wav" preload="none"></audio>
+                <div class="mt-3 mb-2 text-xs text-muted fw-medium">TTS</div>
+                <audio controls src="tts/loud_snr_10/sp43_s2_sen25_normal.wav" preload="none"></audio>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="audio-wrapper h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold text-sm">Very Loud</span>
+                  <span class="badge badge-veryloud rounded-pill text-xs px-2 py-1">SNR 5</span>
+                </div>
+                <div class="mb-2 text-xs text-muted fw-medium">Ground Truth</div>
+                <audio controls src="gt/veryloud_snr_5/sp43_s1_sen25_veryloud.wav" preload="none"></audio>
+                <div class="mt-3 mb-2 text-xs text-muted fw-medium">TTS</div>
+                <audio controls src="tts/veryloud_snr_5/sp43_s2_sen25_normal.wav" preload="none"></audio>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sample #6 -->
+      <div class="col-lg-12">
+        <div class="card card-comparison p-3 p-md-4">
+          <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
+            <h5 class="fw-bold mb-0" style="color: #4f46e5;">
+              <i class="fa-solid fa-waveform-lines me-2"></i> Sample #6
+            </h5>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="audio-wrapper h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold text-sm">Clean</span>
+                  <span class="badge badge-clean rounded-pill text-xs px-2 py-1">Clean</span>
+                </div>
+                <div class="mb-2 text-xs text-muted fw-medium">Ground Truth</div>
+                <audio controls src="gt/clean/sp43_s2_sen8_normal.wav" preload="none"></audio>
+                <div class="mt-3 mb-2 text-xs text-muted fw-medium">TTS</div>
+                <audio controls src="tts/clean/sp43_s1_sen8_normal.wav" preload="none"></audio>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="audio-wrapper h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold text-sm">Loud</span>
+                  <span class="badge badge-loud rounded-pill text-xs px-2 py-1">SNR 10</span>
+                </div>
+                <div class="mb-2 text-xs text-muted fw-medium">Ground Truth</div>
+                <audio controls src="gt/loud_snr_10/sp43_s1_sen8_loud.wav" preload="none"></audio>
+                <div class="mt-3 mb-2 text-xs text-muted fw-medium">TTS</div>
+                <audio controls src="tts/loud_snr_10/sp43_s2_sen8_normal.wav" preload="none"></audio>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="audio-wrapper h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold text-sm">Very Loud</span>
+                  <span class="badge badge-veryloud rounded-pill text-xs px-2 py-1">SNR 5</span>
+                </div>
+                <div class="mb-2 text-xs text-muted fw-medium">Ground Truth</div>
+                <audio controls src="gt/veryloud_snr_5/sp43_s1_sen8_veryloud.wav" preload="none"></audio>
+                <div class="mt-3 mb-2 text-xs text-muted fw-medium">TTS</div>
+                <audio controls src="tts/veryloud_snr_5/sp43_s1_sen8_normal.wav" preload="none"></audio>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
   </div>
 
-<h2 class="mb-3">Audio Samples (GT vs TTS)</h2>
+  <!-- Footer -->
+  <footer class="py-4 mt-5 text-center text-sm">
+    <div class="container">
+      <p class="mb-1 text-slate-400">Zero-Shot Lombard Speech Synthesis with Controllable Style Embeddings</p>
+    </div>
+  </footer>
 
-<div class="row">
-  <!-- GT Column -->
-  <div class="col-md-6">
-    <h4>Ground Truth (GT)</h4>
-
-    <!-- sp42_sen21 -->
-    <p>sp42_sen21 - Clean</p>
-    <audio controls src="gt/clean/sp42_s2_sen21_normal.wav" class="w-100 mb-2"></audio>
-    <p>sp42_sen21 - Loud</p>
-    <audio controls src="gt/loud_snr_10/sp42_s2_sen21_loud.wav" class="w-100 mb-2"></audio>
-    <p>sp42_sen21 - Very Loud</p>
-    <audio controls src="gt/veryloud_snr_5/sp42_s2_sen21_veryloud.wav" class="w-100 mb-2"></audio>
-
-    <!-- sp42_sen22 -->
-    <p>sp42_sen22 - Clean</p>
-    <audio controls src="gt/clean/sp42_s2_sen22_normal.wav" class="w-100 mb-2"></audio>
-    <p>sp42_sen22 - Loud</p>
-    <audio controls src="gt/loud_snr_10/sp42_s2_sen22_loud.wav" class="w-100 mb-2"></audio>
-    <p>sp42_sen22 - Very Loud</p>
-    <audio controls src="gt/veryloud_snr_5/sp42_s2_sen22_veryloud.wav" class="w-100 mb-2"></audio>
-
-    <!-- sp42_sen24 -->
-    <p>sp42_sen24 - Clean</p>
-    <audio controls src="gt/clean/sp42_s2_sen24_normal.wav" class="w-100 mb-2"></audio>
-    <p>sp42_sen24 - Loud</p>
-    <audio controls src="gt/loud_snr_10/sp42_s2_sen24_loud.wav" class="w-100 mb-2"></audio>
-    <p>sp42_sen24 - Very Loud</p>
-    <audio controls src="gt/veryloud_snr_5/sp42_s2_sen24_veryloud.wav" class="w-100 mb-2"></audio>
-
-    <!-- sp43_sen15 -->
-    <p>sp43_sen15 - Clean</p>
-    <audio controls src="gt/clean/sp43_s2_sen15_normal.wav" class="w-100 mb-2"></audio>
-    <p>sp43_sen15 - Loud</p>
-    <audio controls src="gt/loud_snr_10/sp43_s1_sen15_loud.wav" class="w-100 mb-2"></audio>
-    <p>sp43_sen15 - Very Loud</p>
-    <audio controls src="gt/veryloud_snr_5/sp43_s1_sen15_veryloud.wav" class="w-100 mb-2"></audio>
-
-    <!-- sp43_sen25 -->
-    <p>sp43_sen25 - Clean</p>
-    <audio controls src="gt/clean/sp43_s2_sen25_normal.wav" class="w-100 mb-2"></audio>
-    <p>sp43_sen25 - Loud</p>
-    <audio controls src="gt/loud_snr_10/sp43_s1_sen25_loud.wav" class="w-100 mb-2"></audio>
-    <p>sp43_sen25 - Very Loud</p>
-    <audio controls src="gt/veryloud_snr_5/sp43_s1_sen25_veryloud.wav" class="w-100 mb-2"></audio>
-
-    <!-- sp43_sen8 -->
-    <p>sp43_sen8 - Clean</p>
-    <audio controls src="gt/clean/sp43_s2_sen8_normal.wav" class="w-100 mb-2"></audio>
-    <p>sp43_sen8 - Loud</p>
-    <audio controls src="gt/loud_snr_10/sp43_s1_sen8_loud.wav" class="w-100 mb-2"></audio>
-    <p>sp43_sen8 - Very Loud</p>
-    <audio controls src="gt/veryloud_snr_5/sp43_s1_sen8_veryloud.wav" class="w-100 mb-2"></audio>
-  </div>
-
-  <!-- TTS Column -->
-  <div class="col-md-6">
-    <h4>Text-to-Speech (TTS)</h4>
-
-    <!-- sp42_sen21 -->
-    <p>sp42_sen21 - Clean</p>
-    <audio controls src="tts/clean/sp42_s1_sen21_normal.wav" class="w-100 mb-2"></audio>
-    <p>sp42_sen21 - Loud</p>
-    <audio controls src="tts/loud_snr_10/sp42_s2_sen21_normal.wav" class="w-100 mb-2"></audio>
-    <p>sp42_sen21 - Very Loud</p>
-    <audio controls src="tts/veryloud_snr_5/sp42_s1_sen21_normal.wav" class="w-100 mb-2"></audio>
-
-    <!-- sp42_sen22 -->
-    <p>sp42_sen22 - Clean</p>
-    <audio controls src="tts/clean/sp42_s1_sen22_normal.wav" class="w-100 mb-2"></audio>
-    <p>sp42_sen22 - Loud</p>
-    <audio controls src="tts/loud_snr_10/sp42_s2_sen22_normal.wav" class="w-100 mb-2"></audio>
-    <p>sp42_sen22 - Very Loud</p>
-    <audio controls src="tts/veryloud_snr_5/sp42_s2_sen22_normal.wav" class="w-100 mb-2"></audio>
-
-    <!-- sp42_sen24 -->
-    <p>sp42_sen24 - Clean</p>
-    <audio controls src="tts/clean/sp42_s1_sen24_normal.wav" class="w-100 mb-2"></audio>
-    <p>sp42_sen24 - Loud</p>
-    <audio controls src="tts/loud_snr_10/sp42_s2_sen24_normal.wav" class="w-100 mb-2"></audio>
-    <p>sp42_sen24 - Very Loud</p>
-    <audio controls src="tts/veryloud_snr_5/sp42_s2_sen24_normal.wav" class="w-100 mb-2"></audio>
-
-    <!-- sp43_sen15 -->
-    <p>sp43_sen15 - Clean</p>
-    <audio controls src="tts/clean/sp43_s2_sen15_normal.wav" class="w-100 mb-2"></audio>
-    <p>sp43_sen15 - Loud</p>
-    <audio controls src="tts/loud_snr_10/sp43_s2_sen15_normal.wav" class="w-100 mb-2"></audio>
-    <p>sp43_sen15 - Very Loud</p>
-    <audio controls src="tts/veryloud_snr_5/sp43_s2_sen15_normal.wav" class="w-100 mb-2"></audio>
-
-    <!-- sp43_sen25 -->
-    <p>sp43_sen25 - Clean</p>
-    <audio controls src="tts/clean/sp43_s1_sen25_normal.wav" class="w-100 mb-2"></audio>
-    <p>sp43_sen25 - Loud</p>
-    <audio controls src="tts/loud_snr_10/sp43_s2_sen25_normal.wav" class="w-100 mb-2"></audio>
-    <p>sp43_sen25 - Very Loud</p>
-    <audio controls src="tts/veryloud_snr_5/sp43_s2_sen25_normal.wav" class="w-100 mb-2"></audio>
-
-    <!-- sp43_sen8 -->
-    <p>sp43_sen8 - Clean</p>
-    <audio controls src="tts/clean/sp43_s1_sen8_normal.wav" class="w-100 mb-2"></audio>
-    <p>sp43_sen8 - Loud</p>
-    <audio controls src="tts/loud_snr_10/sp43_s2_sen8_normal.wav" class="w-100 mb-2"></audio>
-    <p>sp43_sen8 - Very Loud</p>
-    <audio controls src="tts/veryloud_snr_5/sp43_s1_sen8_normal.wav" class="w-100 mb-2"></audio>
-
-  </div>
-</div>
 </body>
 </html>
